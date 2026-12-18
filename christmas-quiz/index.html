@@ -177,7 +177,7 @@ body.home footer #teams{visibility:hidden}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV"];
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII"];
 const L="ABCD";
 
 const R=[
@@ -278,6 +278,27 @@ const R=[
   {q:"What does 'AI' stand for?",n:"Artificial intelligence",f:"German: künstliche Intelligenz (KI)."},
   {q:"Which short-video app belongs to the Chinese company ByteDance?",n:"TikTok",f:"In China, the app is called Douyin."},
   {q:"In which year was Instagram launched?",n:"2010",f:"Facebook bought it two years later for one billion dollars."}
+ ]},
+ {g:"Pub trivia",name:"The tavern table",desc:"Classic pub quiz trivia, mixed",rule:"1 point for each correct answer",q:[
+  {q:"Which is the only letter that does not appear in the name of any US state?",n:"Q",f:"And J appears only once: in New Jersey."},
+  {q:"How many hearts does an octopus have?",n:"3",f:"It also has blue blood."},
+  {q:"What is the smallest country in the world?",n:"Vatican City",f:"It covers less than half a square kilometre."},
+  {q:"Which planet has the most known moons?",n:"Saturn",f:"More than 270 known moons, and astronomers keep finding new ones."},
+  {q:"What colour is the 'black box' flight recorder in a plane?",n:"Orange",f:"The bright colour makes it easier to find after an accident."}
+ ]},
+ {g:"Pub trivia",name:"Last orders",desc:"Classic pub quiz trivia, mixed",rule:"1 point for each correct answer",q:[
+  {q:"Which country has the most time zones?",n:"France",f:"Thanks to its overseas territories it has 12 time zones (13 if you count its claim in Antarctica)."},
+  {q:"What is the national animal of Scotland?",n:"The unicorn",f:"A unicorn also appears on the British royal coat of arms."},
+  {q:"How many minutes are there in a week?",n:"10,080",f:"7 × 24 × 60 = 10,080."},
+  {q:"Botanically speaking, which of these is a berry?",o:["Strawberry","Banana","Raspberry"],a:1,f:"Strawberries and raspberries are not true berries, but bananas are."},
+  {q:"Which language has the most native speakers in the world?",n:"Mandarin Chinese",f:"If you count second-language speakers too, English comes first."}
+ ]},
+ {g:"Pub trivia",name:"The night owl",desc:"Classic pub quiz trivia, mixed",rule:"1 point for each correct answer",q:[
+  {q:"How long did the Hundred Years' War last?",n:"116 years",f:"From 1337 to 1453, between England and France."},
+  {q:"What is the fear of spiders called?",n:"Arachnophobia",f:"From the Greek word 'arachne', meaning spider."},
+  {q:"Which is the only mammal that can really fly?",n:"The bat",f:"'Flying' squirrels only glide."},
+  {q:"How many sides does a British 50p coin have?",n:"7",f:"Its special shape means it has the same width in every direction, so it rolls smoothly in machines."},
+  {q:"What is a baby kangaroo called?",n:"A joey",f:"Newborn joeys are only about the size of a jelly bean."}
  ]}
 ];
 
@@ -318,7 +339,7 @@ const V={
    <div class="parch setup">
      <h3>The rounds</h3>
      <p class="small">Tick the rounds you want to play. They are played in this order.</p>
-     ${["Christmas","General knowledge"].map(g=>`<h4>${g}</h4>`+R.map((r,ri)=>(r.g||"Christmas")!==g?"":`<label class="pick"><input type="checkbox" id="r${ri}" data-r="${ri}"${st.sel.includes(ri)?" checked":""}><b>${esc(r.name)}</b><i>${esc(r.desc)}</i></label>`).join("")).join("")}
+     ${["Christmas","General knowledge","Pub trivia"].map(g=>`<h4>${g}</h4>`+R.map((r,ri)=>(r.g||"Christmas")!==g?"":`<label class="pick"><input type="checkbox" id="r${ri}" data-r="${ri}"${st.sel.includes(ri)?" checked":""}><b>${esc(r.name)}</b><i>${esc(r.desc)}</i></label>`).join("")).join("")}
    </div>
    <button class="go" data-next>Begin the quiz</button>
    <p class="keys">Keys: → or space next · ← back · R reveal · T timer · F full screen</p>
