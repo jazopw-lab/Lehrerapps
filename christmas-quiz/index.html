@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas pub quiz</title>
+<meta name="claude:search" content="A presenter tool for a classroom Christmas pub quiz in English: five rounds on Christmas traditions, vocabulary, fact or fiction, films told in emoji and estimation. The teacher shows each question with an optional countdown, then walks through the answers with a wax-seal reveal and keeps team scores. Styled like a candlelit, snowy wizarding castle at night with gold lettering on parchment. Also: trivia night, quiz show, team quiz, scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#090c1b;--sky:#18214c;--gold:#e6c36f;--gold2:#a9853b;--parch:#f3e7c8;--parch2:#e2cc9a;--ink:#2a1c10;--crim:#8e1c24;--pine:#173b2c;--snow:#e4ebf6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--snow);font:18px/1.45 "IM Fell English",Georgia,serif;overflow:hidden}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0;color:var(--gold)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{min-height:44px;padding:0 16px;border:1px solid #e6c36f66;background:#0b0f24cc;border-radius:999px;font-family:Cinzel,Georgia,serif;font-size:14px;color:var(--gold)}
+.ghost:hover{background:#1a2150}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="home">
+
+<style>
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 75% -10%,#2b3876 0%,var(--sky) 35%,var(--night) 82%)}
+#sky::before{content:"";position:absolute;inset:0;opacity:.75;background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff 60%,transparent),radial-gradient(1px 1px at 140px 90px,#fff7d6 60%,transparent),radial-gradient(1.6px 1.6px at 210px 160px,#fff 60%,transparent),radial-gradient(1px 1px at 90px 190px,#dfe9ff 60%,transparent);background-size:260px 230px}
+#moon{position:absolute;top:7%;right:9%;width:clamp(56px,8vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbea,#ece4c4 60%,#cfc5a2);box-shadow:0 0 70px 24px #fff3c82a}
+.candle{position:absolute;width:13px;height:52px;border-radius:3px;background:linear-gradient(90deg,#cfc4a6,#fffaf0 45%,#c4b893);animation:bob 7s ease-in-out infinite}
+.candle::before{content:"";position:absolute;left:1px;top:-21px;width:11px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 72%,#fff 0 18%,#ffd76e 42%,#ff8a1d 72%,transparent 74%);animation:flick .35s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candle::after{content:"";position:absolute;left:-44px;top:-56px;width:100px;height:100px;border-radius:50%;background:radial-gradient(#ffcf6a40,transparent 65%)}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes flick{to{transform:scale(.88,1.08) skewX(3deg)}}
+#castle{position:fixed;left:0;bottom:0;width:100%;height:36vh;z-index:0;transition:opacity .6s;opacity:.35}
+body.home #castle{opacity:1}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+</style>
+<div id="sky" aria-hidden="true">
+  <div id="moon"></div>
+  <div class="candle" style="left:7%;top:9%;animation-delay:-1s"></div>
+  <div class="candle" style="left:21%;top:17%;animation-delay:-3s;scale:.8"></div>
+  <div class="candle" style="left:36%;top:6%;animation-delay:-5s;scale:.7"></div>
+  <div class="candle" style="left:58%;top:14%;animation-delay:-2s;scale:.85"></div>
+  <div class="candle" style="left:71%;top:5%;animation-delay:-4s;scale:.65"></div>
+  <div class="candle" style="left:90%;top:20%;animation-delay:-6s"></div>
+</div>
+<svg id="castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#8fa1c4"/></linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26315f"/><stop offset="1" stop-color="#151b3a"/></linearGradient>
+  </defs>
+  <path d="M0 300V200Q180 150 360 190T720 175T1200 165V300Z" fill="url(#far)"/>
+  <g fill="#0b0f24">
+    <rect x="360" y="185" width="75" height="115"/><polygon points="352,185 397,128 442,185"/>
+    <rect x="430" y="120" width="62" height="180"/><polygon points="422,120 461,48 500,120"/>
+    <rect x="490" y="160" width="215" height="140"/><polygon points="490,160 597,112 705,160"/>
+    <rect x="560" y="78" width="52" height="222"/><polygon points="552,78 586,4 620,78"/>
+    <rect x="700" y="110" width="56" height="190"/><polygon points="692,110 728,38 764,110"/>
+    <rect x="756" y="172" width="100" height="128"/>
+    <rect x="852" y="132" width="42" height="168"/><polygon points="846,132 873,72 900,132"/>
+    <rect x="756" y="160" width="12" height="14"/><rect x="778" y="160" width="12" height="14"/><rect x="800" y="160" width="12" height="14"/><rect x="822" y="160" width="12" height="14"/><rect x="844" y="160" width="12" height="14"/>
+  </g>
+  <g fill="#f6cd6b">
+    <rect x="455" y="140" width="9" height="15" rx="4"/><rect x="455" y="185" width="9" height="15" rx="4"/>
+    <rect x="580" y="100" width="10" height="17" rx="5"/><rect x="580" y="150" width="10" height="17" rx="5"/>
+    <rect x="515" y="200" width="12" height="26" rx="6"/><rect x="545" y="200" width="12" height="26" rx="6"/><rect x="635" y="200" width="12" height="26" rx="6"/><rect x="665" y="200" width="12" height="26" rx="6"/>
+    <rect x="722" y="135" width="9" height="15" rx="4"/><rect x="722" y="190" width="9" height="15" rx="4"/>
+    <rect x="868" y="155" width="8" height="13" rx="4"/><rect x="390" y="205" width="9" height="14" rx="4"/><rect x="795" y="200" width="10" height="16" rx="5"/>
+  </g>
+  <path d="M0 300V252Q200 212 420 246T820 238T1200 226V300Z" fill="url(#hill)"/>
+  <g fill="#0f2a20">
+    <polygon points="80,262 104,206 128,262"/><polygon points="120,258 140,214 160,258"/>
+    <polygon points="980,246 1006,186 1032,246"/><polygon points="1030,244 1050,200 1070,244"/><polygon points="1110,240 1132,192 1154,240"/>
+  </g>
+  <g fill="#f4f7fc">
+    <polygon points="96,224 104,206 112,224"/><polygon points="998,204 1006,186 1014,204"/><polygon points="1125,208 1132,192 1139,208"/>
+  </g>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+#app{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto auto 1fr auto}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(16px,3vw)}
+#where{flex:1;font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:15px}
+#jump{min-height:44px;max-width:220px;border:1px solid #e6c36f66;background:#0b0f24;border-radius:999px;padding:0 12px;font-family:Cinzel,Georgia,serif;font-size:14px;color:var(--gold)}
+.pbar{height:3px;background:#ffffff14}.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+#stage{overflow:auto;display:flex;flex-direction:column;padding:18px max(16px,4vw)}
+footer{display:flex;gap:10px;align-items:center;padding:10px max(16px,3vw) max(12px,env(safe-area-inset-bottom));background:linear-gradient(#07091a00,#07091ae6 45%)}
+.nav{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold2);background:#0b0f24e6;color:var(--gold);font-size:28px;line-height:1}
+.nav:hover{background:#1a2150}
+#teams{flex:1;display:flex;gap:8px;overflow-x:auto;justify-content:safe center;padding:4px 2px}
+.chip{flex:none;display:flex;align-items:center;gap:6px;background:#0d1232e6;border:1px solid #e6c36f55;border-radius:14px;padding:4px 6px 4px 12px}
+.chip em{font-style:normal;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:24px;min-width:1.4em;text-align:center}
+.chip button{width:44px;height:44px;border-radius:50%;border:1px solid #e6c36f55;background:transparent;color:var(--gold);font-size:22px;line-height:1}
+.chip button.plus{background:var(--crim);border-color:var(--gold2)}
+.chip.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+body.home footer #teams{visibility:hidden}
+</style>
+<div id="app">
+  <header>
+    <span id="where">The Great Christmas Quiz</span>
+    <select id="jump" aria-label="Jump to"></select>
+    <button class="ghost" id="fs">Full screen</button>
+  </header>
+  <div class="pbar"><i id="prog"></i></div>
+  <main id="stage"></main>
+  <footer>
+    <button class="nav" id="prev" aria-label="Back">‹</button>
+    <div id="teams"></div>
+    <button class="nav" id="next" aria-label="Next">›</button>
+  </footer>
+</div>
+
+<style>
+.slide{width:min(1100px,100%);margin:auto;text-align:center;animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.meta{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:16px;margin:0 0 14px}
+.parch{background:linear-gradient(170deg,var(--parch),var(--parch2));color:var(--ink);border-radius:8px;padding:clamp(20px,4vw,46px);box-shadow:inset 0 0 0 7px var(--parch),inset 0 0 0 8px #b6914f,0 22px 50px #000a}
+.parch h3{color:var(--crim);font-size:22px;margin-bottom:12px}
+.q{font-size:clamp(26px,3.8vw,48px);line-height:1.2}
+.qs{font-size:clamp(20px,2.6vw,32px);line-height:1.25}
+.emoji{font-size:clamp(54px,10vw,116px);line-height:1.15;margin-top:10px}
+.hint{font-family:Cinzel,Georgia,serif;font-size:clamp(22px,3vw,36px);color:var(--crim);margin-top:16px;white-space:pre-wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:#0c1132e0;border:1px solid #e6c36f66;border-radius:12px;padding:12px 18px;font-size:clamp(20px,2.4vw,30px);transition:.4s}
+.opt span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--crim);color:var(--gold);font-family:Cinzel,Georgia,serif;font-size:20px;border:2px solid var(--gold2)}
+.opt.ok{background:var(--pine);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 34px #e6c36f66}
+.opt.no{opacity:.35}
+.timer{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.tbar{width:min(260px,60vw);height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff8a1d,var(--gold));transition:width 1s linear}
+#tleft{font-family:Cinzel,Georgia,serif;font-size:28px;color:var(--gold);min-width:4.5em}
+.seal{margin:26px auto 0;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#c8424a,var(--crim) 55%,#560d14);color:var(--gold);font-family:Cinzel,Georgia,serif;font-size:19px;box-shadow:0 10px 24px #000a,inset 0 0 0 7px #ffffff12,inset 0 0 0 9px #0000003a}
+.seal:hover{transform:scale(1.05)}
+.ans{margin-top:22px;animation:unveil .6s ease-out}
+@keyframes unveil{from{opacity:0;transform:scale(.92)}}
+.ans .big{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.1;color:var(--crim)}
+.fact{font-style:italic;font-size:clamp(18px,2vw,25px);margin:12px auto 0;max-width:46em}
+.go{margin-top:28px;min-height:56px;padding:0 30px;border-radius:999px;border:2px solid var(--gold);background:var(--crim);color:var(--gold);font-family:Cinzel,Georgia,serif;font-size:20px;box-shadow:0 8px 24px #000a}
+.go:hover{background:#a52530}
+</style>
+
+<style>
+.home h1{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(40px,7vw,86px);text-shadow:0 0 28px #e6c36f66,0 3px 0 #5a3e12}
+.sub{font-size:clamp(19px,2.2vw,26px);font-style:italic;margin:12px 0 0}
+.setup{max-width:640px;margin:26px auto 0;text-align:left}
+.setup label{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.setup label span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--crim);color:var(--gold);font-family:Cinzel,Georgia,serif}
+.setup input{flex:1;min-height:44px;font-size:18px;padding:0 12px;border:1px solid #b6914f;border-radius:6px;background:#fffaf0;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #b6914f;background:#fffaf0;color:var(--ink);font-family:Cinzel,Georgia,serif;font-size:14px}
+.keys{font-size:15px;opacity:.8;margin-top:18px}
+.num{font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
+.rname{font-size:clamp(40px,6.4vw,78px);margin:8px 0 0;text-shadow:0 0 24px #e6c36f55}
+.rule{display:inline-block;margin-top:18px;padding:10px 20px;border:1px solid #e6c36f66;border-radius:999px;background:#0b0f24cc;font-size:19px}
+.rank{max-width:760px;margin:26px auto 0;display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:36px minmax(0,11em) 1fr 3em;gap:12px;align-items:center;text-align:left;font-size:clamp(18px,2.2vw,24px)}
+.rk span{font-family:Cinzel,Georgia,serif;color:var(--gold2)}
+.rk em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:22px;border-radius:11px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:11px}
+.rk b{font-family:Cinzel,Georgia,serif;color:var(--gold);text-align:right}
+.rk.win{color:var(--gold)}.rk.win .bar i{background:linear-gradient(90deg,var(--crim),#d4464e)}
+.crown{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(34px,5.6vw,70px);color:var(--gold);text-shadow:0 0 30px #e6c36f88;margin-top:18px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROM=["I","II","III","IV","V"];
+const L="ABCD";
+
+const R=[
+ {name:"Traditions of the realm",desc:"Christmas customs across the English-speaking world",rule:"1 point for each correct answer",q:[
+  {q:"On which date is Boxing Day celebrated in the UK?",o:["24 December","25 December","26 December","1 January"],a:2,f:"Traditionally the day when servants and tradespeople received a 'Christmas box' from their employers."},
+  {q:"What do you usually find inside a Christmas cracker?",o:["A paper crown, a joke and a small gift","Chocolate coins","A Christmas card","A candle"],a:0,f:"Two people pull the cracker until it snaps with a small bang."},
+  {q:"In which season do Australians celebrate Christmas?",o:["Spring","Summer","Autumn","Winter"],a:1,f:"Many Australians celebrate with a barbecue or a day at the beach."},
+  {q:"What does the British monarch broadcast on Christmas Day at 3 pm?",o:["The Christmas Message","A carol concert","The Christmas lottery draw","A football match"],a:0,f:"The tradition began on the radio in 1932 with King George V."},
+  {q:"Which country gives London a giant Christmas tree for Trafalgar Square every year?",o:["Germany","Norway","Canada","Sweden"],a:1,f:"A thank-you from the city of Oslo for Britain's help during the Second World War, sent every year since 1947."}
+ ]},
+ {name:"The spellbook",desc:"Christmas vocabulary: find the word that matches the definition",rule:"1 point for each correctly spelt word",q:[
+  {q:"A plant with white berries. Two people who stand under it are supposed to kiss.",w:"mistletoe",f:"German: der Mistelzweig"},
+  {q:"A small, sweet pie filled with dried fruit and spices, eaten in Britain at Christmas.",w:"mince pie",f:"German: das (Weihnachts-)Früchtetörtchen. Children leave one out for Father Christmas."},
+  {q:"A long sock that children hang up on Christmas Eve so it can be filled with presents.",w:"stocking",f:"German: der Strumpf / Nikolausstrumpf"},
+  {q:"A plant with spiky, dark green leaves and bright red berries.",w:"holly",f:"German: die Stechpalme"},
+  {q:"Shiny, glittering strips used to decorate the Christmas tree.",w:"tinsel",f:"German: das Lametta"}
+ ]},
+ {name:"Truth or trickery",desc:"Fact or fiction? Decide whether each statement is true.",rule:"1 point for each correct answer",q:[
+  {q:"'Jingle Bells' was the first song ever played in space.",o:["Fact","Fiction"],a:0,f:"In December 1965, the astronauts of Gemini 6 played it on a harmonica and small bells."},
+  {q:"Christmas was once banned in England.",o:["Fact","Fiction"],a:0,f:"The Puritan-led Parliament abolished it in 1647; celebrations officially returned in 1660."},
+  {q:"The word 'Xmas' was invented by advertisers in the 20th century.",o:["Fact","Fiction"],a:1,f:"The X stands for the Greek letter chi, the first letter of 'Christ'. The short form has been used for centuries."},
+  {q:"Coca-Cola invented Santa's red-and-white outfit.",o:["Fact","Fiction"],a:1,f:"Santa wore red in illustrations long before Coca-Cola's famous adverts of the 1930s."},
+  {q:"In Britain, children traditionally open their presents on the evening of 24 December.",o:["Fact","Fiction"],a:1,f:"In the UK and the US, presents are opened on the morning of 25 December, unlike in Germany."}
+ ]},
+ {name:"Moving pictures",desc:"Which Christmas film is hidden in the emoji?",rule:"1 point for each correct title",q:[
+  {q:"Which Christmas film is this?",e:"🏠👦😱✈️",w:"Home Alone",f:"Home Alone (1990): an eight-year-old boy is accidentally left behind when his family flies to Paris."},
+  {q:"Which Christmas film is this?",e:"🧝‍♂️🎄🗽",w:"Elf",f:"Elf (2003): a human raised by elves at the North Pole travels to New York to find his father."},
+  {q:"Which Christmas film is this?",e:"👻👻👻💰🕯️",w:"A Christmas Carol",f:"Based on Charles Dickens's story of the miser Scrooge, who is visited by three ghosts. Filmed many times."},
+  {q:"Which Christmas film is this?",e:"💚😠🎁🏘️",w:"The Grinch",f:"Also known as 'How the Grinch Stole Christmas', based on the book by Dr. Seuss."},
+  {q:"Which Christmas film is this?",e:"🚂❄️🎅🎫",w:"The Polar Express",f:"The Polar Express (2004): a magical train takes a boy to the North Pole on Christmas Eve."}
+ ]},
+ {name:"The crystal ball",desc:"Estimation: nobody needs to know it, everybody can guess it",rule:"2 points for the team that is closest",q:[
+  {q:"How many reindeer pull Santa's sleigh, including Rudolph?",n:"9",f:"Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, and Rudolph in front."},
+  {q:"How many gifts are given in total in the song 'The Twelve Days of Christmas'?",n:"364",f:"1 + 3 + 6 + 10 + … + 78 = 364: almost one for every day of the year."},
+  {q:"In which year was the first commercial Christmas card sent in England?",n:"1843",f:"Sir Henry Cole had about 1,000 cards printed."},
+  {q:"In which year did Charles Dickens publish 'A Christmas Carol'?",n:"1843",f:"The same year as the first Christmas card! The first 6,000 copies sold out by Christmas Eve."},
+  {q:"About how many turkeys do the British eat every Christmas?",n:"about 10 million",f:"Commonly cited estimate from the British poultry industry."}
+ ]}
+];
+
+const S=[{t:"title"}];
+R.forEach((r,ri)=>{S.push({t:"round",ri});r.q.forEach((_,qi)=>S.push({t:"q",ri,qi}));S.push({t:"swap",ri});r.q.forEach((_,qi)=>S.push({t:"a",ri,qi}))});
+S.push({t:"final"});
+
+const KEY="xmasquiz-f13";
+const NAMES=["The Mistletoes","The Snowflakes","The Gingerbreads","The Reindeer","The Holly Jollies","The Candy Canes","The Nutcrackers","The Snowmen"];
+let st={i:0,teams:NAMES.slice(0,5).map(n=>({n,s:0})),rev:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams))st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+const key=s=>s.t==="final"?"final":s.ri+"-"+s.qi;
+const blanks=(w,first)=>w.split(" ").map((x,wi)=>x.split("").map((c,ci)=>first&&wi===0&&ci===0?c:"_").join(" ")).join("     ");
+const answerText=q=>q.o?q.o[q.a]:(q.w||q.n);
+
+function qCard(q,small){
+  const hint=q.w?`<div class="hint">${esc(blanks(q.w,!q.e))}</div>`:"";
+  return `<div class="parch"><div class="${small?"qs":"q"}">${esc(q.q)}</div>${q.e?`<div class="emoji">${q.e}</div>`:""}${small?"":hint}</div>`;
+}
+function opts(q,rev){
+  if(!q.o)return"";
+  return `<div class="opts">${q.o.map((o,k)=>`<div class="opt ${rev?(k===q.a?"ok":"no"):""}"><span>${q.o.length===2?(k?"✗":"✓"):L[k]}</span>${esc(o)}</div>`).join("")}</div>`;
+}
+
+const V={
+ title:()=>`<div class="slide">
+   <h1>The Great Christmas Quiz</h1>
+   <p class="sub">Five rounds · 25 questions · one Christmas Cup</p>
+   <div class="parch setup">
+     <h3>The teams</h3>
+     <div>${st.teams.map((t,k)=>`<label><span>${k+1}</span><input id="tn${k}" data-k="${k}" value="${esc(t.n)}" maxlength="24" aria-label="Team ${k+1} name"></label>`).join("")}</div>
+     <div class="row"><button id="tplus">Add team</button><button id="tminus">Remove team</button><button id="treset">Reset scores</button></div>
+   </div>
+   <button class="go" data-next>Begin the quiz</button>
+   <p class="keys">Keys: → or space next · ← back · R reveal · T timer · F full screen</p>
+ </div>`,
+ round:s=>{const r=R[s.ri];return `<div class="slide">
+   <p class="num">Round ${ROM[s.ri]}</p>
+   <h2 class="rname">${esc(r.name)}</h2>
+   <p class="sub">${esc(r.desc)}</p>
+   <p class="rule">${esc(r.rule)}</p><br>
+   <button class="go" data-next>First question</button>
+ </div>`},
+ q:s=>{const r=R[s.ri],q=r.q[s.qi];return `<div class="slide">
+   <p class="meta">Round ${ROM[s.ri]} · ${esc(r.name)} · question ${s.qi+1} of ${r.q.length}</p>
+   ${qCard(q)}${opts(q,false)}
+   <div class="timer"><button class="ghost" id="tbtn">Start 60-second timer</button><div class="tbar"><i id="tfill"></i></div><b id="tleft">60 s</b></div>
+ </div>`},
+ swap:s=>`<div class="slide">
+   <p class="num">End of round ${ROM[s.ri]}</p>
+   <h2 class="rname">Quills down!</h2>
+   <p class="sub">Swap your answer sheet with the team next to you.<br>Now let's see who has the sharpest mind…</p>
+   <button class="go" data-next>Reveal the answers</button>
+ </div>`,
+ a:s=>{const r=R[s.ri],q=r.q[s.qi],rev=!!st.rev[key(s)];return `<div class="slide">
+   <p class="meta">Answers · Round ${ROM[s.ri]} · question ${s.qi+1} of ${r.q.length}</p>
+   ${qCard(q,true)}${opts(q,rev)}
+   ${rev?`<div class="parch ans"><div class="big">${esc(answerText(q))}</div><p class="fact">${esc(q.f)}</p></div>`:`<button class="seal" id="reveal">Reveal</button>`}
+ </div>`},
+ final:s=>{
+   const rev=!!st.rev.final;
+   if(!rev)return `<div class="slide"><p class="num">The final tally</p><h2 class="rname">And the Christmas Cup goes to…</h2><button class="seal" id="reveal">Reveal</button></div>`;
+   const t=st.teams.map(x=>x).sort((a,b)=>b.s-a.s),top=t.length?t[0].s:0,max=Math.max(1,top);
+   const win=t.filter(x=>x.s===top).map(x=>esc(x.n)).join(" & ");
+   return `<div class="slide"><p class="num">The Christmas Cup goes to</p><div class="crown">${win}</div>
+   <div class="rank">${t.map((x,k)=>`<div class="rk ${x.s===top?"win":""}"><span>${k+1}</span><em>${esc(x.n)}</em><div class="bar"><i style="width:${x.s/max*100}%"></i></div><b>${x.s}</b></div>`).join("")}</div>
+   <p class="sub">Merry Christmas and happy holidays!</p></div>`}
+};
+
+const label=s=>s.t==="title"?"The Great Christmas Quiz":s.t==="final"?"Final scores":s.t==="round"?`Round ${ROM[s.ri]}`:s.t==="q"?`Round ${ROM[s.ri]} · questions`:`Round ${ROM[s.ri]} · answers`;
+
+function chips(bumped){
+  $("#teams").innerHTML=st.teams.map((t,k)=>`<div class="chip${k===bumped?" bump":""}"><em>${esc(t.n)}</em><button data-d="${k},-1" aria-label="Minus one point for ${esc(t.n)}">−</button><b>${t.s}</b><button class="plus" data-d="${k},1" aria-label="Plus one point for ${esc(t.n)}">+</button></div>`).join("");
+}
+function jumpMenu(){
+  const o=[];S.forEach((s,k)=>{if(s.t==="title")o.push([k,"Start & teams"]);if(s.t==="round")o.push([k,`Round ${ROM[s.ri]}: questions`]);if(s.t==="swap")o.push([k,`Round ${ROM[s.ri]}: answers`]);if(s.t==="final")o.push([k,"Final scores"])});
+  $("#jump").innerHTML=`<option value="">Jump to…</option>`+o.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+}
+function render(){
+  const s=S[st.i];
+  $("#stage").innerHTML=V[s.t](s);
+  $("#stage").scrollTop=0;
+  document.body.classList.toggle("home",s.t==="title"||s.t==="final");
+  $("#where").textContent=label(s);
+  $("#prog").style.width=(st.i/(S.length-1)*100)+"%";
+  $("#jump").value="";
+  chips();
+}
+
+let tm=null,left=60;
+function stopTimer(){clearInterval(tm);tm=null}
+function tick(){const f=$("#tfill"),l=$("#tleft");if(!f)return;f.style.width=(left/60*100)+"%";l.textContent=left>0?left+" s":"Time's up!"}
+function startTimer(){if(S[st.i].t!=="q")return;stopTimer();left=60;tick();tm=setInterval(()=>{left--;tick();if(left<=0)stopTimer()},1000)}
+
+function go(n){stopTimer();st.i=Math.max(0,Math.min(S.length-1,n));save();render()}
+function reveal(){const s=S[st.i];if(s.t!=="a"&&s.t!=="final")return false;if(st.rev[key(s)])return false;st.rev[key(s)]=true;save();render();return true}
+function next(){if(reveal())return;go(st.i+1)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-next")||b.id==="next")next();
+  else if(b.id==="prev")go(st.i-1);
+  else if(b.id==="reveal")reveal();
+  else if(b.id==="tbtn")startTimer();
+  else if(b.id==="fs"){const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}
+  else if(b.id==="tplus"&&st.teams.length<8){st.teams.push({n:NAMES[st.teams.length]||"Team "+(st.teams.length+1),s:0});save();render()}
+  else if(b.id==="tminus"&&st.teams.length>2){st.teams.pop();save();render()}
+  else if(b.id==="treset"){st.teams.forEach(t=>t.s=0);st.rev={};save();render()}
+  else if(b.dataset.d){const[k,d]=b.dataset.d.split(",").map(Number);st.teams[k].s=Math.max(0,st.teams[k].s+d);save();chips(d>0?k:-1);if(S[st.i].t==="final"&&st.rev.final)render()}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k===undefined)return;st.teams[k].n=e.target.value;save();chips()});
+$("#jump").addEventListener("change",e=>{if(e.target.value!=="")go(+e.target.value)});
+document.addEventListener("keydown",e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  const k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();next()}
+  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(st.i-1)}
+  else if(k==="r"||k==="R")reveal();
+  else if(k==="t"||k==="T")startTimer();
+  else if(k==="f"||k==="F")$("#fs").click();
+});
+
+const cv=$("#snow"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0;const fl=[];
+const size=()=>{const r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r};
+size();addEventListener("resize",size);
+for(let k=0;k<120;k++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0008+.0003,d:Math.random()*6.28});
+function snow(){
+  const r=devicePixelRatio||1;cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.85)";
+  for(const f of fl){f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.beginPath();cx.arc(f.x*W,f.y*H,f.r*r,0,6.283);cx.fill()}
+  if(!still)requestAnimationFrame(snow);
+}
+snow();
+
+const boot=d=>{if(d&&Array.isArray(d.teams))st=d;jumpMenu();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
