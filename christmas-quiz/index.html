@@ -153,6 +153,12 @@ body.home footer #teams{visibility:hidden}
 .setup input{flex:1;min-height:44px;font-size:18px;padding:0 12px;border:1px solid #b6914f;border-radius:6px;background:#fffaf0;color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .row button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #b6914f;background:#fffaf0;color:var(--ink);font-family:Cinzel,Georgia,serif;font-size:14px}
+.setup .pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;padding:8px 0;margin:0;border-bottom:1px solid #b6914f55;cursor:pointer}
+.setup .pick input{flex:none;width:26px;height:26px;min-height:0;margin:2px 0 0;accent-color:var(--crim)}
+.setup .pick b{font-family:Cinzel,Georgia,serif;font-size:17px}
+.setup .pick i{grid-column:2;font-size:16px;opacity:.75}
+.setup h4{font-family:Cinzel,Georgia,serif;color:var(--crim);margin:14px 0 2px;font-size:16px}
+.small{font-size:16px;margin:0 0 4px;font-style:italic}
 .keys{font-size:15px;opacity:.8;margin-top:18px}
 .num{font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
 .rname{font-size:clamp(40px,6.4vw,78px);margin:8px 0 0;text-shadow:0 0 24px #e6c36f55}
@@ -171,7 +177,7 @@ body.home footer #teams{visibility:hidden}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ROM=["I","II","III","IV","V"];
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV"];
 const L="ABCD";
 
 const R=[
@@ -209,16 +215,80 @@ const R=[
   {q:"In which year was the first commercial Christmas card sent in England?",n:"1843",f:"Sir Henry Cole had about 1,000 cards printed."},
   {q:"In which year did Charles Dickens publish 'A Christmas Carol'?",n:"1843",f:"The same year as the first Christmas card! The first 6,000 copies sold out by Christmas Eve."},
   {q:"About how many turkeys do the British eat every Christmas?",n:"about 10 million",f:"Commonly cited estimate from the British poultry industry."}
+ ]},
+ {g:"General knowledge",name:"Atlas of the world",desc:"Geography",rule:"1 point for each correct answer",q:[
+  {q:"What is the capital of Australia?",n:"Canberra",f:"Many people guess Sydney, but Canberra was built as a compromise between Sydney and Melbourne."},
+  {q:"Which is the longest river in the world?",n:"The Nile",f:"About 6,650 km. Accept the Amazon too: researchers still argue about which one is longer."},
+  {q:"In which country would you find the ancient Inca city of Machu Picchu?",n:"Peru",f:"The city lies high in the Andes, about 2,400 metres above sea level."},
+  {q:"How many states does the USA have?",n:"50",f:"The last two to join were Alaska and Hawaii, both in 1959."},
+  {q:"Which ocean lies between Africa and Australia?",n:"The Indian Ocean",f:"It is the third-largest ocean on Earth."}
+ ]},
+ {g:"General knowledge",name:"The alchemist's lab",desc:"Science and nature",rule:"1 point for each correct answer",q:[
+  {q:"What is the largest planet in our solar system?",n:"Jupiter",f:"More than 1,300 Earths would fit inside it."},
+  {q:"Which gas do plants take in from the air?",n:"Carbon dioxide (CO₂)",f:"In return, they release oxygen."},
+  {q:"How many bones does an adult human body have?",n:"206",f:"Babies are born with around 300 bones; some of them grow together later."},
+  {q:"What is the chemical symbol for gold?",n:"Au",f:"It comes from the Latin word 'aurum'."},
+  {q:"What is the largest mammal in the world?",n:"The blue whale",f:"It can grow up to 30 metres long."}
+ ]},
+ {g:"General knowledge",name:"The music room",desc:"Music",rule:"1 point for each correct answer",q:[
+  {q:"Which band from Liverpool recorded 'Hey Jude' and 'Let It Be'?",n:"The Beatles",f:"They are the best-selling band in music history."},
+  {q:"How many strings does a standard guitar have?",n:"6",f:"A bass guitar usually has four."},
+  {q:"Which musical instrument has 88 keys?",n:"The piano",f:"52 white keys and 36 black keys."},
+  {q:"Which singer named her albums 19, 21, 25 and 30?",n:"Adele",f:"Each album is named after the age she was when she wrote it."},
+  {q:"Which singer's fans are called 'Swifties'?",n:"Taylor Swift",f:"Her Eras Tour (2023–2024) became the highest-earning concert tour of all time."}
+ ]},
+ {g:"General knowledge",name:"The tournament",desc:"Sport",rule:"1 point for each correct answer",q:[
+  {q:"How many players does a football team have on the pitch?",n:"11",f:"A match cannot go on if a team has fewer than seven players."},
+  {q:"In which sport can you score a 'try'?",n:"Rugby",f:"In rugby union, a try is worth five points."},
+  {q:"Which city hosted the 2024 Summer Olympics?",n:"Paris",f:"Paris had already hosted the Games in 1900 and 1924."},
+  {q:"How long is a marathon?",n:"42.195 km",f:"That is about 26.2 miles."},
+  {q:"Which country has won the most FIFA World Cups?",n:"Brazil",f:"Five titles: 1958, 1962, 1970, 1994 and 2002."}
+ ]},
+ {g:"General knowledge",name:"The great feast",desc:"Food and drink",rule:"1 point for each correct answer",q:[
+  {q:"Which country does sushi come from?",n:"Japan",f:"Sushi started as a way to preserve fish in fermented rice."},
+  {q:"What is the main ingredient of guacamole?",n:"Avocado",f:"The dip comes from Mexico."},
+  {q:"Which fruit is dried to make raisins?",n:"Grapes",f:"Dried plums are called prunes."},
+  {q:"What is a 'full English'?",n:"A cooked breakfast",f:"Typically eggs, bacon, sausages, baked beans, toast, mushrooms and tomatoes."},
+  {q:"Which country does the rice dish paella come from?",n:"Spain",f:"It comes from the region of Valencia."}
+ ]},
+ {g:"General knowledge",name:"Words and wonders",desc:"The English language",rule:"1 point for each correct answer",q:[
+  {q:"What is the plural of 'mouse'?",n:"Mice",f:"Also irregular: foot – feet, goose – geese."},
+  {q:"What is the past tense of 'to bring'?",n:"Brought",f:"Not 'brang'! Same pattern: think – thought, buy – bought."},
+  {q:"What do the British call an 'elevator'?",n:"A lift",f:"More pairs: flat – apartment, queue – line, biscuit – cookie."},
+  {q:"What is the opposite of 'generous'?",n:"Mean (or stingy)",f:"Careful: 'mean' can also mean 'unkind'."},
+  {q:"Which letter is used most often in English?",n:"E",f:"Q, J and Z are among the rarest."}
+ ]},
+ {g:"General knowledge",name:"Silver screen",desc:"Film and TV",rule:"1 point for each correct answer",q:[
+  {q:"In which city is the TV series 'Friends' set?",n:"New York",f:"The show ran for ten seasons, from 1994 to 2004."},
+  {q:"Which 1997 film tells the story of a ship that sank in 1912?",n:"Titanic",f:"It won 11 Oscars."},
+  {q:"What is the name of the toy cowboy in 'Toy Story'?",n:"Woody",f:"Toy Story (1995) was the first feature film made completely with computer animation."},
+  {q:"Which streaming service produces 'Stranger Things'?",n:"Netflix",f:"The series is set in the 1980s in the fictional town of Hawkins, Indiana."},
+  {q:"Whose reign does the series 'The Crown' tell the story of?",n:"Queen Elizabeth II",f:"She reigned for 70 years, from 1952 to 2022."}
+ ]},
+ {g:"General knowledge",name:"Across the pond",desc:"The UK and the USA",rule:"1 point for each correct answer",q:[
+  {q:"Who lives at 10 Downing Street?",n:"The British Prime Minister",f:"It has been the Prime Minister's official home since 1735."},
+  {q:"What are the two main political parties in the USA?",n:"The Democrats and the Republicans",f:"Their symbols are the donkey and the elephant."},
+  {q:"What exactly is 'Big Ben'?",n:"The great bell in the clock tower",f:"The tower itself was renamed the Elizabeth Tower in 2012."},
+  {q:"On which date is Independence Day celebrated in the USA?",n:"4 July",f:"It marks the Declaration of Independence of 1776."},
+  {q:"What does 'NHS' stand for?",n:"National Health Service",f:"Founded in 1948, it offers healthcare in the UK that is free at the point of use."}
+ ]},
+ {g:"General knowledge",name:"Modern magic",desc:"Technology and the internet",rule:"1 point for each correct answer",q:[
+  {q:"What does 'www' stand for?",n:"World Wide Web",f:"The British scientist Tim Berners-Lee invented it in 1989."},
+  {q:"Which company makes the iPhone?",n:"Apple",f:"The first iPhone was presented in 2007."},
+  {q:"What does 'AI' stand for?",n:"Artificial intelligence",f:"German: künstliche Intelligenz (KI)."},
+  {q:"Which short-video app belongs to the Chinese company ByteDance?",n:"TikTok",f:"In China, the app is called Douyin."},
+  {q:"In which year was Instagram launched?",n:"2010",f:"Facebook bought it two years later for one billion dollars."}
  ]}
 ];
 
-const S=[{t:"title"}];
-R.forEach((r,ri)=>{S.push({t:"round",ri});r.q.forEach((_,qi)=>S.push({t:"q",ri,qi}));S.push({t:"swap",ri});r.q.forEach((_,qi)=>S.push({t:"a",ri,qi}))});
-S.push({t:"final"});
+let S=[];
+function build(){S=[{t:"title"}];st.sel.forEach((ri,pos)=>{const r=R[ri];S.push({t:"round",ri,pos});r.q.forEach((_,qi)=>S.push({t:"q",ri,qi,pos}));S.push({t:"swap",ri,pos});r.q.forEach((_,qi)=>S.push({t:"a",ri,qi,pos}))});S.push({t:"final"});if(st.i>=S.length)st.i=0}
+const fixSel=()=>{st.sel=Array.isArray(st.sel)?st.sel.filter(x=>Number.isInteger(x)&&R[x]).sort((a,b)=>a-b):[];if(!st.sel.length)st.sel=[0,1,2,3,4]};
+const qCount=()=>st.sel.reduce((a,ri)=>a+R[ri].q.length,0);
 
 const KEY="xmasquiz-f13";
 const NAMES=["The Mistletoes","The Snowflakes","The Gingerbreads","The Reindeer","The Holly Jollies","The Candy Canes","The Nutcrackers","The Snowmen"];
-let st={i:0,teams:NAMES.slice(0,5).map(n=>({n,s:0})),rev:{}};
+let st={i:0,teams:NAMES.slice(0,5).map(n=>({n,s:0})),rev:{},sel:[0,1,2,3,4]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams))st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>st);
@@ -239,35 +309,40 @@ function opts(q,rev){
 const V={
  title:()=>`<div class="slide">
    <h1>The Great Christmas Quiz</h1>
-   <p class="sub">Five rounds · 25 questions · one Christmas Cup</p>
+   <p class="sub" id="subq">${st.sel.length} rounds · ${qCount()} questions · one Christmas Cup</p>
    <div class="parch setup">
      <h3>The teams</h3>
      <div>${st.teams.map((t,k)=>`<label><span>${k+1}</span><input id="tn${k}" data-k="${k}" value="${esc(t.n)}" maxlength="24" aria-label="Team ${k+1} name"></label>`).join("")}</div>
      <div class="row"><button id="tplus">Add team</button><button id="tminus">Remove team</button><button id="treset">Reset scores</button></div>
    </div>
+   <div class="parch setup">
+     <h3>The rounds</h3>
+     <p class="small">Tick the rounds you want to play. They are played in this order.</p>
+     ${["Christmas","General knowledge"].map(g=>`<h4>${g}</h4>`+R.map((r,ri)=>(r.g||"Christmas")!==g?"":`<label class="pick"><input type="checkbox" id="r${ri}" data-r="${ri}"${st.sel.includes(ri)?" checked":""}><b>${esc(r.name)}</b><i>${esc(r.desc)}</i></label>`).join("")).join("")}
+   </div>
    <button class="go" data-next>Begin the quiz</button>
    <p class="keys">Keys: → or space next · ← back · R reveal · T timer · F full screen</p>
  </div>`,
  round:s=>{const r=R[s.ri];return `<div class="slide">
-   <p class="num">Round ${ROM[s.ri]}</p>
+   <p class="num">Round ${ROM[s.pos]}</p>
    <h2 class="rname">${esc(r.name)}</h2>
    <p class="sub">${esc(r.desc)}</p>
    <p class="rule">${esc(r.rule)}</p><br>
    <button class="go" data-next>First question</button>
  </div>`},
  q:s=>{const r=R[s.ri],q=r.q[s.qi];return `<div class="slide">
-   <p class="meta">Round ${ROM[s.ri]} · ${esc(r.name)} · question ${s.qi+1} of ${r.q.length}</p>
+   <p class="meta">Round ${ROM[s.pos]} · ${esc(r.name)} · question ${s.qi+1} of ${r.q.length}</p>
    ${qCard(q)}${opts(q,false)}
    <div class="timer"><button class="ghost" id="tbtn">Start 60-second timer</button><div class="tbar"><i id="tfill"></i></div><b id="tleft">60 s</b></div>
  </div>`},
  swap:s=>`<div class="slide">
-   <p class="num">End of round ${ROM[s.ri]}</p>
+   <p class="num">End of round ${ROM[s.pos]}</p>
    <h2 class="rname">Quills down!</h2>
    <p class="sub">Swap your answer sheet with the team next to you.<br>Now let's see who has the sharpest mind…</p>
    <button class="go" data-next>Reveal the answers</button>
  </div>`,
  a:s=>{const r=R[s.ri],q=r.q[s.qi],rev=!!st.rev[key(s)];return `<div class="slide">
-   <p class="meta">Answers · Round ${ROM[s.ri]} · question ${s.qi+1} of ${r.q.length}</p>
+   <p class="meta">Answers · Round ${ROM[s.pos]} · question ${s.qi+1} of ${r.q.length}</p>
    ${qCard(q,true)}${opts(q,rev)}
    ${rev?`<div class="parch ans"><div class="big">${esc(answerText(q))}</div><p class="fact">${esc(q.f)}</p></div>`:`<button class="seal" id="reveal">Reveal</button>`}
  </div>`},
@@ -281,13 +356,13 @@ const V={
    <p class="sub">Merry Christmas and happy holidays!</p></div>`}
 };
 
-const label=s=>s.t==="title"?"The Great Christmas Quiz":s.t==="final"?"Final scores":s.t==="round"?`Round ${ROM[s.ri]}`:s.t==="q"?`Round ${ROM[s.ri]} · questions`:`Round ${ROM[s.ri]} · answers`;
+const label=s=>s.t==="title"?"The Great Christmas Quiz":s.t==="final"?"Final scores":s.t==="round"?`Round ${ROM[s.pos]}`:s.t==="q"?`Round ${ROM[s.pos]} · questions`:`Round ${ROM[s.pos]} · answers`;
 
 function chips(bumped){
   $("#teams").innerHTML=st.teams.map((t,k)=>`<div class="chip${k===bumped?" bump":""}"><em>${esc(t.n)}</em><button data-d="${k},-1" aria-label="Minus one point for ${esc(t.n)}">−</button><b>${t.s}</b><button class="plus" data-d="${k},1" aria-label="Plus one point for ${esc(t.n)}">+</button></div>`).join("");
 }
 function jumpMenu(){
-  const o=[];S.forEach((s,k)=>{if(s.t==="title")o.push([k,"Start & teams"]);if(s.t==="round")o.push([k,`Round ${ROM[s.ri]}: questions`]);if(s.t==="swap")o.push([k,`Round ${ROM[s.ri]}: answers`]);if(s.t==="final")o.push([k,"Final scores"])});
+  const o=[];S.forEach((s,k)=>{if(s.t==="title")o.push([k,"Start & teams"]);if(s.t==="round")o.push([k,`Round ${ROM[s.pos]}: questions`]);if(s.t==="swap")o.push([k,`Round ${ROM[s.pos]}: answers`]);if(s.t==="final")o.push([k,"Final scores"])});
   $("#jump").innerHTML=`<option value="">Jump to…</option>`+o.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
 }
 function render(){
@@ -322,6 +397,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="treset"){st.teams.forEach(t=>t.s=0);st.rev={};save();render()}
   else if(b.dataset.d){const[k,d]=b.dataset.d.split(",").map(Number);st.teams[k].s=Math.max(0,st.teams[k].s+d);save();chips(d>0?k:-1);if(S[st.i].t==="final"&&st.rev.final)render()}
 });
+document.addEventListener("change",e=>{const r=e.target.dataset.r;if(r===undefined)return;const ri=+r;st.sel=e.target.checked?[...st.sel,ri]:st.sel.filter(x=>x!==ri);if(!st.sel.length){e.target.checked=true;st.sel=[ri]}fixSel();st.rev={};build();save();jumpMenu();$("#subq").textContent=`${st.sel.length} rounds · ${qCount()} questions · one Christmas Cup`});
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k===undefined)return;st.teams[k].n=e.target.value;save();chips()});
 $("#jump").addEventListener("change",e=>{if(e.target.value!=="")go(+e.target.value)});
 document.addEventListener("keydown",e=>{
@@ -346,7 +422,7 @@ function snow(){
 }
 snow();
 
-const boot=d=>{if(d&&Array.isArray(d.teams))st=d;jumpMenu();render()};
+const boot=d=>{if(d&&Array.isArray(d.teams))st=d;st.rev=st.rev||{};fixSel();build();jumpMenu();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
 </script>
