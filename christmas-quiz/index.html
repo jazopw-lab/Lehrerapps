@@ -91,7 +91,7 @@ header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(
 footer{display:flex;gap:10px;align-items:center;padding:10px max(16px,3vw) max(12px,env(safe-area-inset-bottom));background:linear-gradient(#07091a00,#07091ae6 45%)}
 .nav{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold2);background:#0b0f24e6;color:var(--gold);font-size:28px;line-height:1}
 .nav:hover{background:#1a2150}
-#teams{flex:1;display:flex;gap:8px;overflow-x:auto;justify-content:safe center;padding:4px 2px}
+#teams{flex:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 2px}
 .chip{flex:none;display:flex;align-items:center;gap:6px;background:#0d1232e6;border:1px solid #e6c36f55;border-radius:14px;padding:4px 6px 4px 12px}
 .chip em{font-style:normal;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip b{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:24px;min-width:1.4em;text-align:center}
@@ -114,6 +114,44 @@ body.home footer #teams{visibility:hidden}
     <div id="teams"></div>
     <button class="nav" id="next" aria-label="Next">›</button>
   </footer>
+</div>
+
+<style>
+#draw{position:fixed;inset:0;z-index:10;overflow:auto;background:color-mix(in srgb,var(--night) 92%,transparent);padding:24px max(16px,4vw)}
+#draw[hidden]{display:none}
+.dbox{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.dbox h2{grid-column:1/-1;font-size:clamp(30px,4.5vw,52px)}
+.dform{display:grid;gap:8px;text-align:left}
+.dform label{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:15px}
+.dform textarea,.dform input{width:100%;font-size:17px;padding:10px 12px;border-radius:8px;border:1px solid var(--gold2);background:var(--parch);color:var(--ink)}
+.dform input{min-height:44px;max-width:120px}
+#dmsg{min-height:1.4em;margin:0;color:var(--gold)}
+#dres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.dcard{background:linear-gradient(170deg,var(--parch),var(--parch2));color:var(--ink);border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px #0009;animation:pop .45s both}
+.dcard h4{margin:0 0 8px;font-family:Cinzel,Georgia,serif;color:var(--crim);font-size:20px}
+.dcard ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,1.8vw,22px);line-height:1.35}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotate(-2deg)}}
+.mem{display:block;font-size:15px;opacity:.75;margin-top:2px}
+.tn{flex:1;display:grid}
+#draw .row{align-items:center}#draw .row button{margin:0;min-height:52px;padding:0 24px}
+#draw .row .go{color:var(--gold);background:var(--crim);border-color:var(--gold)}
+.dform textarea{font-family:inherit}
+#draw .row .ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2);font-size:17px}
+@media(max-width:760px){.dbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="draw" hidden role="dialog" aria-label="Draw the teams">
+  <div class="dbox">
+    <h2>Draw the teams</h2>
+    <div class="dform">
+      <label for="dnames">Names, one per line</label>
+      <textarea id="dnames" rows="12" placeholder="Anna&#10;Ben&#10;Cem&#10;…"></textarea>
+      <label for="dn">Number of teams</label>
+      <input id="dn" type="number" min="2" max="8" value="5">
+      <p id="dmsg"></p>
+      <div class="row"><button class="go" id="ddo">Draw teams</button><button class="ghost" id="dclose">Done</button></div>
+    </div>
+    <div id="dres"></div>
+  </div>
 </div>
 
 <style>
@@ -333,8 +371,8 @@ const V={
    <p class="sub" id="subq">${st.sel.length} rounds · ${qCount()} questions · one Christmas Cup</p>
    <div class="parch setup">
      <h3>The teams</h3>
-     <div>${st.teams.map((t,k)=>`<label><span>${k+1}</span><input id="tn${k}" data-k="${k}" value="${esc(t.n)}" maxlength="24" aria-label="Team ${k+1} name"></label>`).join("")}</div>
-     <div class="row"><button id="tplus">Add team</button><button id="tminus">Remove team</button><button id="treset">Reset scores</button></div>
+     <div>${st.teams.map((t,k)=>`<label><span>${k+1}</span><div class="tn"><input id="tn${k}" data-k="${k}" value="${esc(t.n)}" maxlength="24" aria-label="Team ${k+1} name">${t.m&&t.m.length?`<small class="mem">${esc(t.m.join(", "))}</small>`:""}</div></label>`).join("")}</div>
+     <div class="row"><button id="dopen">Draw teams from a list</button><button id="tplus">Add team</button><button id="tminus">Remove team</button><button id="treset">Reset scores</button></div>
    </div>
    <div class="parch setup">
      <h3>The rounds</h3>
@@ -342,7 +380,7 @@ const V={
      ${["Christmas","General knowledge","Pub trivia"].map(g=>`<h4>${g}</h4>`+R.map((r,ri)=>(r.g||"Christmas")!==g?"":`<label class="pick"><input type="checkbox" id="r${ri}" data-r="${ri}"${st.sel.includes(ri)?" checked":""}><b>${esc(r.name)}</b><i>${esc(r.desc)}</i></label>`).join("")).join("")}
    </div>
    <button class="go" data-next>Begin the quiz</button>
-   <p class="keys">Keys: → or space next · ← back · R reveal · T timer · F full screen</p>
+   <p class="keys">Keys: G draw teams · → or space next · ← back · R reveal · T timer · F full screen</p>
  </div>`,
  round:s=>{const r=R[s.ri];return `<div class="slide">
    <p class="num">Round ${ROM[s.pos]}</p>
@@ -377,6 +415,20 @@ const V={
    <p class="sub">Merry Christmas and happy holidays!</p></div>`}
 };
 
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function showDraw(anim){$("#dres").innerHTML=st.teams.some(t=>t.m&&t.m.length)?st.teams.map((t,k)=>`<div class="dcard" style="animation-delay:${anim?k*.3:0}s"><h4>${esc(t.n)}</h4><ul>${(t.m||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""):""}
+function openDraw(){$("#dnames").value=st.names||"";$("#dn").value=st.teams.length;$("#dmsg").textContent="";showDraw(false);$("#draw").hidden=false;$("#dnames").focus()}
+function closeDraw(){$("#draw").hidden=true;render()}
+function drawTeams(){
+  st.names=$("#dnames").value;
+  const names=[...new Set(st.names.split(/\n|;/).map(x=>x.trim()).filter(Boolean))];
+  const n=Math.max(2,Math.min(8,Math.round(+$("#dn").value)||2));$("#dn").value=n;
+  if(names.length<n){$("#dmsg").textContent="Please enter at least as many names as teams.";save();return}
+  const g=Array.from({length:n},(_,k)=>({n:st.teams[k]?.n||NAMES[k]||"Team "+(k+1),s:0,m:[]}));
+  shuffle(names).forEach((x,k)=>g[k%n].m.push(x));
+  st.teams=g;st.rev={};save();chips();
+  $("#dmsg").textContent=`${names.length} names in ${n} teams · scores reset`;showDraw(true);
+}
 const label=s=>s.t==="title"?"The Great Christmas Quiz":s.t==="final"?"Final scores":s.t==="round"?`Round ${ROM[s.pos]}`:s.t==="q"?`Round ${ROM[s.pos]} · questions`:`Round ${ROM[s.pos]} · answers`;
 
 function chips(bumped){
@@ -413,6 +465,9 @@ document.addEventListener("click",e=>{
   else if(b.id==="reveal")reveal();
   else if(b.id==="tbtn")startTimer();
   else if(b.id==="fs"){const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}
+  else if(b.id==="dopen")openDraw();
+  else if(b.id==="dclose")closeDraw();
+  else if(b.id==="ddo")drawTeams();
   else if(b.id==="tplus"&&st.teams.length<8){st.teams.push({n:NAMES[st.teams.length]||"Team "+(st.teams.length+1),s:0});save();render()}
   else if(b.id==="tminus"&&st.teams.length>2){st.teams.pop();save();render()}
   else if(b.id==="treset"){st.teams.forEach(t=>t.s=0);st.rev={};save();render()}
@@ -422,6 +477,7 @@ document.addEventListener("change",e=>{const r=e.target.dataset.r;if(r===undefin
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k===undefined)return;st.teams[k].n=e.target.value;save();chips()});
 $("#jump").addEventListener("change",e=>{if(e.target.value!=="")go(+e.target.value)});
 document.addEventListener("keydown",e=>{
+  if(!$("#draw").hidden){if(e.key==="Escape")closeDraw();return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   const k=e.key;
   if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();next()}
@@ -429,6 +485,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="r"||k==="R")reveal();
   else if(k==="t"||k==="T")startTimer();
   else if(k==="f"||k==="F")$("#fs").click();
+  else if((k==="g"||k==="G")&&S[st.i].t==="title")openDraw();
 });
 
 const cv=$("#snow"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;

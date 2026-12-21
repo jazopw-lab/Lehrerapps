@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hunger Games quiz</title>
+<meta name="claude:search" content="A presenter tool for a pub-quiz style class quiz on the novel The Hunger Games, chapters 1 to 21, with rounds on the reaping, the Capitol, the arena, characters, fact or fiction and the author. The teacher draws teams from a list of names, shows each question with an optional countdown, reveals the answers and keeps team scores. Dark arena look with ember orange and rising sparks. Also: book club quiz, literature trivia, team quiz, scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0c0d0e;--sky:#24221f;--gold:#f08a3c;--gold2:#8f4a1e;--parch:#ebe6dc;--parch2:#cdc5b6;--ink:#191919;--crim:#b0261c;--pine:#2c3a2a;--snow:#ece8e1}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--snow);font:18px/1.45 "Source Serif 4",Georgia,serif;overflow:hidden}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;color:var(--gold)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{min-height:44px;padding:0 16px;border:1px solid #e6c36f66;background:#161514cc;border-radius:999px;font-family:Oswald,"Arial Narrow",sans-serif;font-size:14px;color:var(--gold)}
+.ghost:hover{background:#2a2622}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="home">
+
+<style>
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 120%,#5a2a12 0%,#2a1d16 30%,var(--sky) 55%,var(--night) 90%)}
+#sky::before{content:"";position:absolute;inset:-10% 0 auto;height:90%;opacity:.16;background:repeating-linear-gradient(60deg,transparent 0 58px,#c9c2b4 58px 59px),repeating-linear-gradient(-60deg,transparent 0 58px,#c9c2b4 58px 59px);-webkit-mask:radial-gradient(ellipse at 50% 100%,#000 30%,transparent 72%);mask:radial-gradient(ellipse at 50% 100%,#000 30%,transparent 72%)}
+#castle{position:fixed;left:0;bottom:0;width:100%;height:38vh;z-index:0;transition:opacity .6s;opacity:.4}
+body.home #castle{opacity:1}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<svg id="castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V215Q300 180 600 200T1200 190V300Z" fill="#2b2622"/><g fill="#2b2622"><polygon points="-13,215 9,146 31,215"/><polygon points="10,215 27,161 44,215"/><polygon points="42,215 68,132 95,215"/><polygon points="99,215 119,152 140,215"/><polygon points="123,215 144,148 165,215"/><polygon points="171,215 192,149 213,215"/><polygon points="192,215 214,147 236,215"/><polygon points="221,215 243,146 265,215"/><polygon points="256,215 282,134 308,215"/><polygon points="298,215 326,129 353,215"/><polygon points="343,215 362,156 381,215"/><polygon points="385,215 412,132 438,215"/><polygon points="397,215 424,128 452,215"/><polygon points="454,215 481,130 508,215"/><polygon points="486,215 511,138 535,215"/><polygon points="531,215 551,153 570,215"/><polygon points="546,215 570,139 594,215"/><polygon points="612,215 629,162 646,215"/><polygon points="637,215 659,147 681,215"/><polygon points="664,215 688,139 713,215"/><polygon points="704,215 730,136 755,215"/><polygon points="741,215 762,148 783,215"/><polygon points="784,215 803,157 821,215"/><polygon points="830,215 846,164 863,215"/><polygon points="864,215 881,161 898,215"/><polygon points="873,215 901,128 929,215"/><polygon points="930,215 949,155 969,215"/><polygon points="967,215 987,154 1006,215"/><polygon points="1004,215 1023,154 1043,215"/><polygon points="1035,215 1052,162 1069,215"/><polygon points="1075,215 1093,159 1110,215"/><polygon points="1107,215 1128,150 1149,215"/><polygon points="1150,215 1169,157 1187,215"/><polygon points="1189,215 1206,163 1222,215"/></g><path d="M0 300V245Q250 225 600 240T1200 232V300Z" fill="#191715"/><g fill="#191715"><polygon points="-14,248 9,175 33,248"/><polygon points="24,248 48,175 71,248"/><polygon points="78,248 104,166 130,248"/><polygon points="102,248 135,145 168,248"/><polygon points="168,248 200,149 231,248"/><polygon points="210,248 243,146 276,248"/><polygon points="272,248 298,166 324,248"/><polygon points="289,248 326,131 363,248"/><polygon points="355,248 388,145 421,248"/><polygon points="416,248 441,172 465,248"/><polygon points="454,248 484,156 513,248"/><polygon points="507,248 540,147 572,248"/><polygon points="542,248 578,135 614,248"/><polygon points="600,248 630,155 659,248"/><polygon points="652,248 678,168 704,248"/><polygon points="693,248 721,159 750,248"/><polygon points="735,248 770,138 805,248"/><polygon points="792,248 826,139 861,248"/><polygon points="832,248 868,135 904,248"/><polygon points="890,248 918,161 945,248"/><polygon points="939,248 962,175 986,248"/><polygon points="968,248 1000,150 1031,248"/><polygon points="1025,248 1048,176 1071,248"/><polygon points="1063,248 1098,140 1132,248"/><polygon points="1140,248 1163,173 1187,248"/><polygon points="1164,248 1189,172 1213,248"/></g><g transform="translate(600 262)"><path d="M-70 0Q-60 -46 0 -52Q52 -54 88 -30L104 -38L96 -10Q60 -14 40 0Z" fill="#c9952f"/><path d="M-70 0Q-56 -30 0 -36Q44 -38 80 -22L96 -10Q60 -14 40 0Z" fill="#8a5f18"/><ellipse cx="-70" cy="-22" rx="9" ry="22" fill="#5a3c0e"/></g><path d="M0 300V272Q300 258 600 268T1200 262V300Z" fill="#0c0b0a"/><g fill="#0c0b0a"><polygon points="-26,282 3,193 31,282"/><polygon points="18,282 64,140 109,282"/><polygon points="120,282 147,197 175,282"/><polygon points="190,282 220,190 249,282"/><polygon points="238,282 279,154 321,282"/><polygon points="317,282 363,136 410,282"/><polygon points="385,282 418,176 452,282"/><polygon points="467,282 500,180 532,282"/><polygon points="530,282 561,185 592,282"/><polygon points="583,282 628,143 672,282"/><polygon points="675,282 714,162 752,282"/><polygon points="749,282 785,169 821,282"/><polygon points="816,282 852,169 889,282"/><polygon points="887,282 928,153 970,282"/><polygon points="955,282 994,159 1034,282"/><polygon points="1030,282 1058,195 1086,282"/><polygon points="1097,282 1134,166 1171,282"/><polygon points="1151,282 1198,137 1244,282"/></g></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+#app{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto auto 1fr auto}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(16px,3vw)}
+#where{flex:1;font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold);font-size:15px}
+#jump{min-height:44px;max-width:220px;border:1px solid #e6c36f66;background:#161514;border-radius:999px;padding:0 12px;font-family:Oswald,"Arial Narrow",sans-serif;font-size:14px;color:var(--gold)}
+.pbar{height:3px;background:#ffffff14}.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+#stage{overflow:auto;display:flex;flex-direction:column;padding:18px max(16px,4vw)}
+footer{display:flex;gap:10px;align-items:center;padding:10px max(16px,3vw) max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0a0a0a00,#0a0a0ae6 45%)}
+.nav{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold2);background:#161514e6;color:var(--gold);font-size:28px;line-height:1}
+.nav:hover{background:#2a2622}
+#teams{flex:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 2px}
+.chip{flex:none;display:flex;align-items:center;gap:6px;background:#171615e6;border:1px solid #e6c36f55;border-radius:14px;padding:4px 6px 4px 12px}
+.chip em{font-style:normal;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold);font-size:24px;min-width:1.4em;text-align:center}
+.chip button{width:44px;height:44px;border-radius:50%;border:1px solid #e6c36f55;background:transparent;color:var(--gold);font-size:22px;line-height:1}
+.chip button.plus{background:var(--crim);border-color:var(--gold2)}
+.chip.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+body.home footer #teams{visibility:hidden}
+</style>
+<div id="app">
+  <header>
+    <span id="where">The Hunger Games Quiz</span>
+    <select id="jump" aria-label="Jump to"></select>
+    <button class="ghost" id="fs">Full screen</button>
+  </header>
+  <div class="pbar"><i id="prog"></i></div>
+  <main id="stage"></main>
+  <footer>
+    <button class="nav" id="prev" aria-label="Back">‹</button>
+    <div id="teams"></div>
+    <button class="nav" id="next" aria-label="Next">›</button>
+  </footer>
+</div>
+
+<style>
+#draw{position:fixed;inset:0;z-index:10;overflow:auto;background:color-mix(in srgb,var(--night) 92%,transparent);padding:24px max(16px,4vw)}
+#draw[hidden]{display:none}
+.dbox{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.dbox h2{grid-column:1/-1;font-size:clamp(30px,4.5vw,52px)}
+.dform{display:grid;gap:8px;text-align:left}
+.dform label{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold);font-size:15px}
+.dform textarea,.dform input{width:100%;font-size:17px;padding:10px 12px;border-radius:8px;border:1px solid var(--gold2);background:var(--parch);color:var(--ink)}
+.dform input{min-height:44px;max-width:120px}
+#dmsg{min-height:1.4em;margin:0;color:var(--gold)}
+#dres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.dcard{background:linear-gradient(170deg,var(--parch),var(--parch2));color:var(--ink);border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px #0009;animation:pop .45s both}
+.dcard h4{margin:0 0 8px;font-family:Oswald,"Arial Narrow",sans-serif;color:var(--crim);font-size:20px}
+.dcard ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,1.8vw,22px);line-height:1.35}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotate(-2deg)}}
+.mem{display:block;font-size:15px;opacity:.75;margin-top:2px}
+.tn{flex:1;display:grid}
+#draw .row{align-items:center}#draw .row button{margin:0;min-height:52px;padding:0 24px}
+#draw .row .go{color:var(--gold);background:var(--crim);border-color:var(--gold)}
+.dform textarea{font-family:inherit}
+#draw .row .ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2);font-size:17px}
+@media(max-width:760px){.dbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="draw" hidden role="dialog" aria-label="Draw the teams">
+  <div class="dbox">
+    <h2>Draw the teams</h2>
+    <div class="dform">
+      <label for="dnames">Names, one per line</label>
+      <textarea id="dnames" rows="12" placeholder="Anna&#10;Ben&#10;Cem&#10;…"></textarea>
+      <label for="dn">Number of teams</label>
+      <input id="dn" type="number" min="2" max="8" value="5">
+      <p id="dmsg"></p>
+      <div class="row"><button class="go" id="ddo">Draw teams</button><button class="ghost" id="dclose">Done</button></div>
+    </div>
+    <div id="dres"></div>
+  </div>
+</div>
+
+<style>
+.slide{width:min(1100px,100%);margin:auto;text-align:center;animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.meta{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold);font-size:16px;margin:0 0 14px}
+.parch{background:linear-gradient(170deg,var(--parch),var(--parch2));color:var(--ink);border-radius:8px;padding:clamp(20px,4vw,46px);box-shadow:inset 0 0 0 7px var(--parch),inset 0 0 0 8px #b6914f,0 22px 50px #000a}
+.parch h3{color:var(--crim);font-size:22px;margin-bottom:12px}
+.q{font-size:clamp(26px,3.8vw,48px);line-height:1.2}
+.qs{font-size:clamp(20px,2.6vw,32px);line-height:1.25}
+.emoji{font-size:clamp(54px,10vw,116px);line-height:1.15;margin-top:10px}
+.hint{font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(22px,3vw,36px);color:var(--crim);margin-top:16px;white-space:pre-wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:#151413e0;border:1px solid #e6c36f66;border-radius:12px;padding:12px 18px;font-size:clamp(20px,2.4vw,30px);transition:.4s}
+.opt span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--crim);color:var(--gold);font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px;border:2px solid var(--gold2)}
+.opt.ok{background:var(--pine);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 34px #e6c36f66}
+.opt.no{opacity:.35}
+.timer{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.tbar{width:min(260px,60vw);height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff8a1d,var(--gold));transition:width 1s linear}
+#tleft{font-family:Oswald,"Arial Narrow",sans-serif;font-size:28px;color:var(--gold);min-width:4.5em}
+.seal{margin:26px auto 0;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#c8424a,var(--crim) 55%,#560d14);color:var(--gold);font-family:Oswald,"Arial Narrow",sans-serif;font-size:19px;box-shadow:0 10px 24px #000a,inset 0 0 0 7px #ffffff12,inset 0 0 0 9px #0000003a}
+.seal:hover{transform:scale(1.05)}
+.ans{margin-top:22px;animation:unveil .6s ease-out}
+@keyframes unveil{from{opacity:0;transform:scale(.92)}}
+.ans .big{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.1;color:var(--crim)}
+.fact{font-style:italic;font-size:clamp(18px,2vw,25px);margin:12px auto 0;max-width:46em}
+.go{margin-top:28px;min-height:56px;padding:0 30px;border-radius:999px;border:2px solid var(--gold);background:var(--crim);color:var(--gold);font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px;box-shadow:0 8px 24px #000a}
+.go:hover{background:#a52530}
+</style>
+
+<style>
+.home h1{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-size:clamp(40px,7vw,86px);text-shadow:0 0 28px #e6c36f66,0 3px 0 #5a3e12}
+.sub{font-size:clamp(19px,2.2vw,26px);font-style:italic;margin:12px 0 0}
+.setup{max-width:640px;margin:26px auto 0;text-align:left}
+.setup label{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.setup label span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--crim);color:var(--gold);font-family:Oswald,"Arial Narrow",sans-serif}
+.setup input{flex:1;min-height:44px;font-size:18px;padding:0 12px;border:1px solid #b6914f;border-radius:6px;background:#fffaf0;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #b6914f;background:#fffaf0;color:var(--ink);font-family:Oswald,"Arial Narrow",sans-serif;font-size:14px}
+.setup .pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;padding:8px 0;margin:0;border-bottom:1px solid #b6914f55;cursor:pointer}
+.setup .pick input{flex:none;width:26px;height:26px;min-height:0;margin:2px 0 0;accent-color:var(--crim)}
+.setup .pick b{font-family:Oswald,"Arial Narrow",sans-serif;font-size:17px}
+.setup .pick i{grid-column:2;font-size:16px;opacity:.75}
+.setup h4{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--crim);margin:14px 0 2px;font-size:16px}
+.small{font-size:16px;margin:0 0 4px;font-style:italic}
+.keys{font-size:15px;opacity:.8;margin-top:18px}
+.num{font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px;color:var(--gold)}
+.rname{font-size:clamp(40px,6.4vw,78px);margin:8px 0 0;text-shadow:0 0 24px #e6c36f55}
+.rule{display:inline-block;margin-top:18px;padding:10px 20px;border:1px solid #e6c36f66;border-radius:999px;background:#161514cc;font-size:19px}
+.rank{max-width:760px;margin:26px auto 0;display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:36px minmax(0,11em) 1fr 3em;gap:12px;align-items:center;text-align:left;font-size:clamp(18px,2.2vw,24px)}
+.rk span{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold2)}
+.rk em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:22px;border-radius:11px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:11px}
+.rk b{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--gold);text-align:right}
+.rk.win{color:var(--gold)}.rk.win .bar i{background:linear-gradient(90deg,var(--crim),#d4464e)}
+.crown{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-size:clamp(34px,5.6vw,70px);color:var(--gold);text-shadow:0 0 30px #e6c36f88;margin-top:18px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII"];
+const L="ABCD";
+
+const R=[
+ {g:"The book (chapters 1–21)",name:"The reaping",desc:"District 12 and reaping day · chapters 1–3",rule:"1 point for each correct answer",q:[
+  {q:"How old is Katniss at the start of the story?",n:"16",f:"Prim is 12, the youngest age at which a name goes into the reaping."},
+  {q:"What does a family get in exchange for entering a child's name into the reaping one extra time?",n:"A tessera: a year's supply of grain and oil for one person",f:"That is why poor children like Katniss and Gale have their names in the bowl many times."},
+  {q:"What is the poorest part of District 12 called, where Katniss lives?",n:"The Seam",f:"Most coal miners' families live there."},
+  {q:"What did Peeta once do when Katniss's family was starving?",n:"He threw her two loaves of burnt bread",f:"He burned them on purpose, and his mother hit him for it."},
+  {q:"Who gives Katniss the mockingjay pin?",n:"Madge, the mayor's daughter",f:"Each tribute may take one token from home into the arena."}
+ ]},
+ {g:"The book (chapters 1–21)",name:"The Capitol",desc:"Train, training and interviews · chapters 4–9",rule:"1 point for each correct answer",q:[
+  {q:"Who is the only living victor from District 12 and becomes the tributes' mentor?",n:"Haymitch Abernathy",f:"On reaping day he is drunk and falls off the stage."},
+  {q:"After the opening ceremony, people call Katniss 'the girl who was…'?",n:"…on fire",f:"Her stylist Cinna dressed her and Peeta in costumes with synthetic flames."},
+  {q:"What is an Avox?",n:"A servant in the Capitol whose tongue was cut out as a punishment",f:"Katniss recognises the Avox girl: she once saw her being captured in the woods."},
+  {q:"Which training score does Katniss get from the Gamemakers?",n:"11",f:"Angry that they ignored her, she shot an arrow at the apple in their roast pig's mouth."},
+  {q:"What does Peeta reveal in his interview with Caesar Flickerman?",n:"That he is in love with Katniss",f:"Katniss is furious at first, but Haymitch sees that it makes them more interesting for sponsors."}
+ ]},
+ {g:"The book (chapters 1–21)",name:"The arena",desc:"The first days of the Games · chapters 10–18",rule:"1 point for each correct answer",q:[
+  {q:"What stands in the middle of the arena, full of weapons and supplies?",n:"The Cornucopia",f:"A huge golden horn. Haymitch told Katniss to run away from it."},
+  {q:"What is Katniss's biggest problem in her first days in the arena?",n:"Finding water",f:"She almost dies of thirst before she finds a pond."},
+  {q:"Which genetically engineered insects does Katniss drop on the Careers?",n:"Tracker jackers",f:"Their stings cause terrible hallucinations. Katniss gets the bow and arrows this way."},
+  {q:"How do sponsors send gifts into the arena?",n:"In silver parachutes",f:"Haymitch sends Katniss medicine for her burns."},
+  {q:"How does Katniss destroy the Careers' supplies?",n:"She shoots open a bag of apples, which sets off the mines around the pile",f:"Rue lights fires elsewhere to draw the Careers away."}
+ ]},
+ {g:"The book (chapters 1–21)",name:"Allies and enemies",desc:"Tributes and districts",rule:"1 point for each correct answer",q:[
+  {q:"Which district are Rue and Thresh from?",n:"District 11",f:"District 11 is the farming district."},
+  {q:"What makes the 'Careers' different from the other tributes?",n:"They train for the Games all their lives and volunteer",f:"Most come from the rich Districts 1, 2 and 4."},
+  {q:"Which district are Cato and Clove from?",n:"District 2",f:"Cato is the strongest of the Careers."},
+  {q:"What does Katniss do after Rue dies?",n:"She sings to her and covers her body with flowers",f:"It is a gesture against the Capitol. District 11 thanks her with a loaf of bread."},
+  {q:"What does District 12 mainly produce?",o:["Coal","Fish","Grain","Electronics"],a:0,f:"Katniss's father died in a mine explosion."}
+ ]},
+ {g:"The book (chapters 1–21)",name:"Truth or propaganda",desc:"Fact or fiction? Decide whether each statement is true.",rule:"1 point for each correct answer",q:[
+  {q:"Katniss is named after an edible plant.",o:["Fact","Fiction"],a:0,f:"Katniss is a water plant with edible roots."},
+  {q:"Gale is reaped together with Katniss and Peeta.",o:["Fact","Fiction"],a:1,f:"Gale stays in District 12 and promises to look after Katniss's family."},
+  {q:"Twenty-four tributes take part in the Games.",o:["Fact","Fiction"],a:0,f:"One girl and one boy from each of the twelve districts."},
+  {q:"Effie Trinket is Katniss's stylist.",o:["Fact","Fiction"],a:1,f:"Effie is the District 12 escort; Cinna is the stylist."},
+  {q:"Every night, the faces of the tributes who died that day are shown in the sky.",o:["Fact","Fiction"],a:0,f:"Together with the anthem of Panem. A cannon shot announces each death."}
+ ]},
+ {g:"The book (chapters 1–21)",name:"The rule change",desc:"Katniss and Peeta in the arena · chapters 19–21",rule:"1 point for each correct answer",q:[
+  {q:"Which new rule is announced in the arena?",n:"Two tributes from the same district can win together",f:"Katniss immediately starts searching for Peeta."},
+  {q:"How has Peeta hidden himself by the stream?",n:"He has camouflaged himself with mud and leaves",f:"His experience decorating cakes in the bakery helps him."},
+  {q:"What is announced for 'the feast'?",n:"Every tribute will find something they desperately need at the Cornucopia",f:"For Katniss, it is medicine for Peeta's infected leg."},
+  {q:"How does Katniss stop Peeta from following her to the feast?",n:"She gives him sleep syrup mixed with berries",f:"She knows the syrup from her mother, who is a healer."},
+  {q:"Why does Thresh let Katniss live at the feast?",n:"Because she was Rue's ally and helped her",f:"He kills Clove, but lets Katniss go – just this once."}
+ ]},
+ {g:"Behind the pages",name:"Behind the pages",desc:"The author, the book and the film",rule:"1 point for each correct answer",q:[
+  {q:"Who wrote The Hunger Games?",n:"Suzanne Collins",f:"She is an American author who also wrote for children's television."},
+  {q:"In which year was the novel first published?",o:["2001","2005","2008","2012"],a:2,f:"The film adaptation followed in 2012."},
+  {q:"The name 'Panem' comes from the Latin phrase 'panem et circenses'. What does it mean?",o:["Bread and circuses","Power and glory","Peace and order","Land of plenty"],a:0,f:"Roman rulers kept people quiet with free food and entertainment."},
+  {q:"Suzanne Collins got the idea while switching TV channels between which two things?",n:"Reality TV and news footage of the Iraq war",f:"The two images began to blur together for her."},
+  {q:"Which actress played Katniss in the 2012 film?",n:"Jennifer Lawrence",f:"The film was followed by three more films based on the trilogy."}
+ ]}
+];
+
+let S=[];
+function build(){S=[{t:"title"}];st.sel.forEach((ri,pos)=>{const r=R[ri];S.push({t:"round",ri,pos});r.q.forEach((_,qi)=>S.push({t:"q",ri,qi,pos}));S.push({t:"swap",ri,pos});r.q.forEach((_,qi)=>S.push({t:"a",ri,qi,pos}))});S.push({t:"final"});if(st.i>=S.length)st.i=0}
+const fixSel=()=>{st.sel=Array.isArray(st.sel)?st.sel.filter(x=>Number.isInteger(x)&&R[x]).sort((a,b)=>a-b):[];if(!st.sel.length)st.sel=[0,1,2,3,4,5]};
+const qCount=()=>st.sel.reduce((a,ri)=>a+R[ri].q.length,0);
+
+const KEY="hgquiz-f13";
+const NAMES=["District 3","District 4","District 7","District 8","District 11","District 12","District 5","District 9"];
+let st={i:0,teams:NAMES.slice(0,5).map(n=>({n,s:0})),rev:{},sel:[0,1,2,3,4,5]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams))st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+const key=s=>s.t==="final"?"final":s.ri+"-"+s.qi;
+const blanks=(w,first)=>w.split(" ").map((x,wi)=>x.split("").map((c,ci)=>first&&wi===0&&ci===0?c:"_").join(" ")).join("     ");
+const answerText=q=>q.o?q.o[q.a]:(q.w||q.n);
+
+function qCard(q,small){
+  const hint=q.w?`<div class="hint">${esc(blanks(q.w,!q.e))}</div>`:"";
+  return `<div class="parch"><div class="${small?"qs":"q"}">${esc(q.q)}</div>${q.e?`<div class="emoji">${q.e}</div>`:""}${small?"":hint}</div>`;
+}
+function opts(q,rev){
+  if(!q.o)return"";
+  return `<div class="opts">${q.o.map((o,k)=>`<div class="opt ${rev?(k===q.a?"ok":"no"):""}"><span>${q.o.length===2?(k?"✗":"✓"):L[k]}</span>${esc(o)}</div>`).join("")}</div>`;
+}
+
+const V={
+ title:()=>`<div class="slide">
+   <h1>The Hunger Games Quiz</h1>
+   <p class="sub" id="subq">${st.sel.length} rounds · ${qCount()} questions · one victor</p>
+   <div class="parch setup">
+     <h3>The teams</h3>
+     <div>${st.teams.map((t,k)=>`<label><span>${k+1}</span><div class="tn"><input id="tn${k}" data-k="${k}" value="${esc(t.n)}" maxlength="24" aria-label="Team ${k+1} name">${t.m&&t.m.length?`<small class="mem">${esc(t.m.join(", "))}</small>`:""}</div></label>`).join("")}</div>
+     <div class="row"><button id="dopen">Draw teams from a list</button><button id="tplus">Add team</button><button id="tminus">Remove team</button><button id="treset">Reset scores</button></div>
+   </div>
+   <div class="parch setup">
+     <h3>The rounds</h3>
+     <p class="small">Tick the rounds you want to play. They are played in this order.</p>
+     ${["The book (chapters 1–21)","Behind the pages"].map(g=>`<h4>${g}</h4>`+R.map((r,ri)=>r.g!==g?"":`<label class="pick"><input type="checkbox" id="r${ri}" data-r="${ri}"${st.sel.includes(ri)?" checked":""}><b>${esc(r.name)}</b><i>${esc(r.desc)}</i></label>`).join("")).join("")}
+   </div>
+   <button class="go" data-next>Begin the quiz</button>
+   <p class="keys">Keys: G draw teams · → or space next · ← back · R reveal · T timer · F full screen</p>
+ </div>`,
+ round:s=>{const r=R[s.ri];return `<div class="slide">
+   <p class="num">Round ${ROM[s.pos]}</p>
+   <h2 class="rname">${esc(r.name)}</h2>
+   <p class="sub">${esc(r.desc)}</p>
+   <p class="rule">${esc(r.rule)}</p><br>
+   <button class="go" data-next>First question</button>
+ </div>`},
+ q:s=>{const r=R[s.ri],q=r.q[s.qi];return `<div class="slide">
+   <p class="meta">Round ${ROM[s.pos]} · ${esc(r.name)} · question ${s.qi+1} of ${r.q.length}</p>
+   ${qCard(q)}${opts(q,false)}
+   <div class="timer"><button class="ghost" id="tbtn">Start 60-second timer</button><div class="tbar"><i id="tfill"></i></div><b id="tleft">60 s</b></div>
+ </div>`},
+ swap:s=>`<div class="slide">
+   <p class="num">End of round ${ROM[s.pos]}</p>
+   <h2 class="rname">Pens down!</h2>
+   <p class="sub">Swap your answer sheet with the district next to you.<br>Now let's see who survives this round…</p>
+   <button class="go" data-next>Reveal the answers</button>
+ </div>`,
+ a:s=>{const r=R[s.ri],q=r.q[s.qi],rev=!!st.rev[key(s)];return `<div class="slide">
+   <p class="meta">Answers · Round ${ROM[s.pos]} · question ${s.qi+1} of ${r.q.length}</p>
+   ${qCard(q,true)}${opts(q,rev)}
+   ${rev?`<div class="parch ans"><div class="big">${esc(answerText(q))}</div><p class="fact">${esc(q.f)}</p></div>`:`<button class="seal" id="reveal">Reveal</button>`}
+ </div>`},
+ final:s=>{
+   const rev=!!st.rev.final;
+   if(!rev)return `<div class="slide"><p class="num">The final tally</p><h2 class="rname">And the victor of the Book Club Games is…</h2><button class="seal" id="reveal">Reveal</button></div>`;
+   const t=st.teams.map(x=>x).sort((a,b)=>b.s-a.s),top=t.length?t[0].s:0,max=Math.max(1,top);
+   const win=t.filter(x=>x.s===top).map(x=>esc(x.n)).join(" & ");
+   return `<div class="slide"><p class="num">The victor of the Book Club Games</p><div class="crown">${win}</div>
+   <div class="rank">${t.map((x,k)=>`<div class="rk ${x.s===top?"win":""}"><span>${k+1}</span><em>${esc(x.n)}</em><div class="bar"><i style="width:${x.s/max*100}%"></i></div><b>${x.s}</b></div>`).join("")}</div>
+   <p class="sub">Thanks for playing – and may the odds be ever in your favour!</p></div>`}
+};
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function showDraw(anim){$("#dres").innerHTML=st.teams.some(t=>t.m&&t.m.length)?st.teams.map((t,k)=>`<div class="dcard" style="animation-delay:${anim?k*.3:0}s"><h4>${esc(t.n)}</h4><ul>${(t.m||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""):""}
+function openDraw(){$("#dnames").value=st.names||"";$("#dn").value=st.teams.length;$("#dmsg").textContent="";showDraw(false);$("#draw").hidden=false;$("#dnames").focus()}
+function closeDraw(){$("#draw").hidden=true;render()}
+function drawTeams(){
+  st.names=$("#dnames").value;
+  const names=[...new Set(st.names.split(/\n|;/).map(x=>x.trim()).filter(Boolean))];
+  const n=Math.max(2,Math.min(8,Math.round(+$("#dn").value)||2));$("#dn").value=n;
+  if(names.length<n){$("#dmsg").textContent="Please enter at least as many names as teams.";save();return}
+  const g=Array.from({length:n},(_,k)=>({n:st.teams[k]?.n||NAMES[k]||"Team "+(k+1),s:0,m:[]}));
+  shuffle(names).forEach((x,k)=>g[k%n].m.push(x));
+  st.teams=g;st.rev={};save();chips();
+  $("#dmsg").textContent=`${names.length} names in ${n} teams · scores reset`;showDraw(true);
+}
+const label=s=>s.t==="title"?"The Hunger Games Quiz":s.t==="final"?"Final scores":s.t==="round"?`Round ${ROM[s.pos]}`:s.t==="q"?`Round ${ROM[s.pos]} · questions`:`Round ${ROM[s.pos]} · answers`;
+
+function chips(bumped){
+  $("#teams").innerHTML=st.teams.map((t,k)=>`<div class="chip${k===bumped?" bump":""}"><em>${esc(t.n)}</em><button data-d="${k},-1" aria-label="Minus one point for ${esc(t.n)}">−</button><b>${t.s}</b><button class="plus" data-d="${k},1" aria-label="Plus one point for ${esc(t.n)}">+</button></div>`).join("");
+}
+function jumpMenu(){
+  const o=[];S.forEach((s,k)=>{if(s.t==="title")o.push([k,"Start & teams"]);if(s.t==="round")o.push([k,`Round ${ROM[s.pos]}: questions`]);if(s.t==="swap")o.push([k,`Round ${ROM[s.pos]}: answers`]);if(s.t==="final")o.push([k,"Final scores"])});
+  $("#jump").innerHTML=`<option value="">Jump to…</option>`+o.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+}
+function render(){
+  const s=S[st.i];
+  $("#stage").innerHTML=V[s.t](s);
+  $("#stage").scrollTop=0;
+  document.body.classList.toggle("home",s.t==="title"||s.t==="final");
+  $("#where").textContent=label(s);
+  $("#prog").style.width=(st.i/(S.length-1)*100)+"%";
+  $("#jump").value="";
+  chips();
+}
+
+let tm=null,left=60;
+function stopTimer(){clearInterval(tm);tm=null}
+function tick(){const f=$("#tfill"),l=$("#tleft");if(!f)return;f.style.width=(left/60*100)+"%";l.textContent=left>0?left+" s":"Time's up!"}
+function startTimer(){if(S[st.i].t!=="q")return;stopTimer();left=60;tick();tm=setInterval(()=>{left--;tick();if(left<=0)stopTimer()},1000)}
+
+function go(n){stopTimer();st.i=Math.max(0,Math.min(S.length-1,n));save();render()}
+function reveal(){const s=S[st.i];if(s.t!=="a"&&s.t!=="final")return false;if(st.rev[key(s)])return false;st.rev[key(s)]=true;save();render();return true}
+function next(){if(reveal())return;go(st.i+1)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-next")||b.id==="next")next();
+  else if(b.id==="prev")go(st.i-1);
+  else if(b.id==="reveal")reveal();
+  else if(b.id==="tbtn")startTimer();
+  else if(b.id==="fs"){const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}
+  else if(b.id==="dopen")openDraw();
+  else if(b.id==="dclose")closeDraw();
+  else if(b.id==="ddo")drawTeams();
+  else if(b.id==="tplus"&&st.teams.length<8){st.teams.push({n:NAMES[st.teams.length]||"Team "+(st.teams.length+1),s:0});save();render()}
+  else if(b.id==="tminus"&&st.teams.length>2){st.teams.pop();save();render()}
+  else if(b.id==="treset"){st.teams.forEach(t=>t.s=0);st.rev={};save();render()}
+  else if(b.dataset.d){const[k,d]=b.dataset.d.split(",").map(Number);st.teams[k].s=Math.max(0,st.teams[k].s+d);save();chips(d>0?k:-1);if(S[st.i].t==="final"&&st.rev.final)render()}
+});
+document.addEventListener("change",e=>{const r=e.target.dataset.r;if(r===undefined)return;const ri=+r;st.sel=e.target.checked?[...st.sel,ri]:st.sel.filter(x=>x!==ri);if(!st.sel.length){e.target.checked=true;st.sel=[ri]}fixSel();st.rev={};build();save();jumpMenu();$("#subq").textContent=`${st.sel.length} rounds · ${qCount()} questions · one victor`});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k===undefined)return;st.teams[k].n=e.target.value;save();chips()});
+$("#jump").addEventListener("change",e=>{if(e.target.value!=="")go(+e.target.value)});
+document.addEventListener("keydown",e=>{
+  if(!$("#draw").hidden){if(e.key==="Escape")closeDraw();return}
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  const k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();next()}
+  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(st.i-1)}
+  else if(k==="r"||k==="R")reveal();
+  else if(k==="t"||k==="T")startTimer();
+  else if(k==="f"||k==="F")$("#fs").click();
+  else if((k==="g"||k==="G")&&S[st.i].t==="title")openDraw();
+});
+
+const cv=$("#snow"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0;const fl=[];
+const size=()=>{const r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r};
+size();addEventListener("resize",size);
+for(let k=0;k<70;k++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.5,v:Math.random()*.0012+.0004,d:Math.random()*6.28});
+function snow(){
+  const r=devicePixelRatio||1;cx.clearRect(0,0,W,H);
+  for(const f of fl){f.y-=f.v;f.d+=.03;f.x+=Math.sin(f.d)*.0006;if(f.y<-.02){f.y=1.02;f.x=Math.random()}cx.fillStyle=`rgba(255,${120+Math.round(60*Math.sin(f.d))},40,${(.35+.4*f.y).toFixed(2)})`;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r*r,0,6.283);cx.fill()}
+  if(!still)requestAnimationFrame(snow);
+}
+snow();
+
+const boot=d=>{if(d&&Array.isArray(d.teams))st=d;st.rev=st.rev||{};fixSel();build();jumpMenu();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
