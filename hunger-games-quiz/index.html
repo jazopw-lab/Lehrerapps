@@ -389,5 +389,41 @@ const boot=d=>{if(d&&Array.isArray(d.teams))st=d;st.rev=st.rev||{};fixSel();buil
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
 </script>
+
+<style>
+#xReset,#xPrint{white-space:nowrap;flex:none}
+.xown{border:1px solid currentColor;background:transparent;color:inherit;border-radius:10px;padding:8px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer;margin-left:8px}
+@media(max-width:700px){header{flex-wrap:wrap}header>.top{flex-wrap:wrap}header>.top h1{flex:1 1 60%}header>#where{display:none}}
+@media(max-width:700px){#xReset .xl,#xPrint .xl{display:none}}
+dialog.xdlg{border:0;border-radius:16px;padding:20px;max-width:460px;width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.35);background:#fff;color:#222;font-size:16px;line-height:1.45;margin:auto}
+dialog.xdlg::backdrop{background:rgba(0,0,0,.45)}
+dialog.xdlg b{font-size:18px;color:#5A6B00}dialog.xdlg p{margin:8px 0 14px}
+dialog.xdlg div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog.xdlg div.e{justify-content:flex-end}
+dialog.xdlg button{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;background:#F3F8E2;color:#5A6B00;cursor:pointer}
+dialog.xdlg button.p{background:#5A6B00;color:#fff}
+</style>
+<script>
+(() => {
+  const KEYS = ["hgquiz-f13"], FILES = [], host = document.querySelector("header");
+  const btn = (id, icon, label) => { const b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "ghost"; b.setAttribute("aria-label", label); b.innerHTML = icon + '<span class="xl"> ' + label + "</span>"; host.appendChild(b); return b; };
+  const dlg = html => { const d = document.createElement("dialog"); d.className = "xdlg"; d.innerHTML = html; d.addEventListener("keydown", e => e.stopPropagation()); d.addEventListener("click", e => e.stopPropagation()); document.body.appendChild(d); d.querySelector("[data-x]").onclick = () => d.close(); return d; };
+  if (FILES.length) {
+    const d = dlg("<b>Print</b><p>Download the paper version as a PDF (A4), then print it.</p><div>" + FILES.map((f, i) => '<button class="p" data-f="' + i + '">' + f[0] + "</button>").join("") + '</div><div class="e"><button data-x>Close</button></div>');
+    d.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+      const f = FILES[+b.dataset.f], l = document.createElement("a");
+      l.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(f[2]), c => c.charCodeAt(0))], {type: "application/pdf"}));
+      l.download = f[1]; document.body.appendChild(l); l.click(); setTimeout(() => { URL.revokeObjectURL(l.href); l.remove(); }, 1500);
+    });
+    btn("xPrint", "🖨", "Print").onclick = e => { e.stopPropagation(); d.showModal(); };
+  }
+  const r = dlg("<b>Start again from the beginning?</b><p>This deletes all teams, scores and revealed answers. This cannot be undone.</p><div class='e'><button data-x>Cancel</button><button class='p' data-go>Reset</button></div>");
+  btn("xReset", "↺", "Reset").onclick = e => { e.stopPropagation(); r.showModal(); };
+  r.querySelector("[data-go]").onclick = () => {
+    try { KEYS.forEach(k => localStorage.removeItem(k)); Storage.prototype.setItem = () => {}; } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    location.reload();
+  };
+})();
+</script>
 </body>
 </html>
